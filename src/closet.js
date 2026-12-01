@@ -2,23 +2,22 @@ import { db } from "./firebaseConfig.js";
 import { onAuthReady } from "./authentication.js";
 import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";   // CHANGED: addDoc, serverTimestamp
 
-// CHANGED: what the user has picked. Only ONE shirt and ONE pants at a time.
+
 const selected = { shirt: null, pants: null };   // each holds { id, name, card, badge } or null
 let currentUser = null;
 
-// CHANGED: updates the button and the status text to match the selection
+//updates the button and the status text to match the selection
 function updateSelectionUI() {
     const btn = document.getElementById("createOutfitBtn");
     const status = document.getElementById("selectionStatus");
 
-    btn.disabled = !(selected.shirt && selected.pants);
+    btn.disabled = !(selected.shirt && selected.pants); //Button will be disabled if shirt/pants arent both selected
 
-    const shirtText = selected.shirt ? selected.shirt.name : "none";
-    const pantsText = selected.pants ? selected.pants.name : "none";
+    const shirtText = selected.shirt ? selected.shirt.name : "none"; //is a shirt selected? if yes then set it as its name
+    const pantsText = selected.pants ? selected.pants.name : "none"; //is a pant selected?
     status.textContent = `Shirt: ${shirtText}  |  Pants: ${pantsText}`;
 }
-
-// CHANGED: marks or unmarks a card as selected
+//if selected add an outline saying it is selected
 function setCardSelected(entry, isSelected) {
     entry.card.style.outline = isSelected ? "3px solid #0d6efd" : "";
     entry.badge.classList.toggle("d-none", !isSelected);
@@ -28,10 +27,11 @@ function setCardSelected(entry, isSelected) {
 function toggleSelect(category, entry) {
     const current = selected[category];
 
-    if (current && current.id === entry.id) {
+    if (current && current.id === entry.id) { // shirt/pant isnt null check if the current selected is the same as the previous selected
+
         // clicked the selected card again, so un-select it
-        setCardSelected(current, false);
-        selected[category] = null;
+        setCardSelected(current, false); //remove the outline
+        selected[category] = null; //unselects
     } else {
         // un-select the previous one of this type, then select the new one
         if (current) setCardSelected(current, false);
@@ -46,14 +46,24 @@ async function displayItems(user) {
     const container = document.getElementById("items-go-here");
     container.replaceChildren();   // clear first, so a re-run can't duplicate cards
 
-    const snap = await getDocs(collection(db, "users", user.uid, "items"));
+    const snap = await getDocs(collection(db, "users", user.uid, "items")); // gets all of the items (shirts and pants)
 
-    // nothing in the closet yet
+    // nothing in the closet yet so display a message
     if (snap.empty) {
+        const wrap = document.createElement("div");
+        wrap.className = "col-12 w-100 text-center py-5";
+
+        
+        const icon = document.createElement("i");
+        icon.className = "bi bi-bag-x display-1 text-success d-block mb-3";
+
+        //larger, bolder, darker text (was text-muted)
         const msg = document.createElement("p");
-        msg.className = "text-muted";
+        msg.className = "fs-4 fw-semibold text-dark mb-0";
         msg.textContent = "Your closet is empty. Tap Add to put your first item in.";
-        container.appendChild(msg);
+
+        wrap.append(icon, msg);
+        container.appendChild(wrap);
         return;
     }
 
@@ -131,7 +141,7 @@ document.getElementById("createOutfitBtn").addEventListener("click", createOutfi
 // Wait for Firebase to tell us who is logged in
 onAuthReady((user) => {
     if (!user) {
-        location.href = "index.html";   // not logged in, go away
+        location.href = "login.html";   // not logged in, go away
         return;
     }
     currentUser = user;

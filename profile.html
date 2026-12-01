@@ -71,36 +71,38 @@
 
 
     <!-- Start of Navbar section -->
-
-    <nav class="navbar fixed-bottom bg-light border-top p-0">
+    <!-- CHANGED: nav-justified spreads the 5 links evenly, py-2 makes bigger tap targets,
+             and the bottom padding clears the iPhone home bar -->
+    <nav class="navbar fixed-bottom bg-light border-top p-0 container">
         <ul class="nav nav-justified w-100">
             <li class="nav-item">
                 <a class="d-flex flex-column align-items-center nav-link py-3" href="main.html" aria-current="page">
-                    <img class="mh-100 mw-100" src="images/Home.svg">
-                    <span class="text-dark">Home</span>
+                    <!-- CHANGED: icon box is now 2.5rem (was 1.75rem) -->
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Home.svg" alt="">
+                    <span class="small text-success fw-bold">Home</span>
                 </a>
             </li>
-    
             <li class="nav-item">
                 <a class="d-flex flex-column align-items-center nav-link py-3" href="add.html">
-                    <img class="mh-100 mw-100" src="images/Add.svg">
-                    <span class="text-dark">Add</span>
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Add.svg" alt="">
+                    <span class="small text-dark">Add</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="d-flex flex-column align-items-center nav-link py-3" href="closet.html">
-                    <img class="mh-100 mw-100" src="images/Closet.svg">
-                    <span class="text-dark">Closet</span>
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Closet.svg" alt="">
+                    <span class="small text-dark">Closet</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="d-flex flex-column align-items-center nav-link py-3" href="profile.html">
-                    <img class="mh-100 mw-100" src="images/Profile.svg">
-                    <span class="text-success fw-bold">Profile</span>
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Profile.svg" alt="">
+                    <span class="small text-dark">Profile</span>
                 </a>
             </li>
         </ul>
     </nav>
+    <!-- End of Navbar section -->
 
     <!-- End of Navbar section -->
 

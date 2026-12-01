@@ -1,7 +1,7 @@
-import { onAuthReady } from "/src/authentication.js";
+import { onAuthReady, logoutUser } from "/src/authentication.js";
 import { db } from "./firebaseConfig.js";
 import { collection, getDocs, doc, getDoc, setDoc, arrayUnion, arrayRemove } from "firebase/firestore";
-import { seedItemsIfEmpty } from "./seedItems.js";
+
 
 // shared by displayPairs, setupHeart and toggleFavourite
 let favourites = [];      // outfit IDs the user has hearted
@@ -34,6 +34,20 @@ async function displayPairs(user) {
 
     const outfitsSnap = await getDocs(collection(db, "users", user.uid, "outfits"));
     container.replaceChildren();
+
+    // nothing saved yet, so show a message instead of a blank space
+    if (outfitsSnap.empty) {
+        const wrap = document.createElement("div");
+        wrap.className = "col-12 w-100 text-center py-5";   // w-100 beats the row-cols width
+
+        const msg = document.createElement("p");
+        msg.className = "fs-4 fw-semibold text-dark mb-0";
+        msg.textContent = "No outfits yet. Pick a shirt and pants in your Closet to create one.";
+
+        wrap.append(msg);
+        container.appendChild(wrap);
+        return;
+    }
 
     // read this user's favourites (array of outfit IDs) from Firestore
     currentUid = user.uid;
@@ -125,6 +139,11 @@ async function toggleFavourite(heart, outfitID) {
 // Seed the preset once, then display the pairs
 onAuthReady(async (user) => {
     if (!user) return;
-    await seedItemsIfEmpty(user.uid);
     await displayPairs(user);
 });
+
+
+const logoutBtn = document.getElementById("logoutBtn");
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", logoutUser);
+}

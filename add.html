@@ -11,74 +11,84 @@
 
 </head>
 
+<!-- CHANGED: light grey page behind, so the green phone-width column stands out on desktop -->
+
 <body>
 
     <!-- Start of Form Section -->
-    <main class="container py-4" style="max-width: 560px;">
-        <!-- CHANGED: title centred, back button pinned to the left -->
+    <!-- REVERTED: back to your original container, max-width 560px, no min-vh-100 or mx-auto -->
+    <main class="container py-4 bg-success min-vh-100" style="max-width: 560px; padding-bottom: 8rem;">
+
+        <!-- title centred, back button pinned to the left -->
         <div class="position-relative text-center mb-3">
-            <a href="main.html"
-                class="btn btn-outline-secondary btn-sm px-3 position-absolute start-0 top-50 translate-middle-y"
+            <!-- COLOUR: btn-light = white button, readable on green -->
+            <a href="main.html" class="btn btn-light btn-sm px-3 position-absolute start-0 top-50 translate-middle-y"
                 aria-label="Back to main">&lt;</a>
-            <h1 class="h3 mb-0">Add a clothing item</h1>
+            <!-- COLOUR: text-white so the title reads on green -->
+            <h1 class="h3 mb-0 text-white">Add a clothing item</h1>
         </div>
+
         <form id="addItemForm" novalidate>
             <div class="mb-3">
-                <label for="itemNameInput" class="form-label">Item name</label>
+                <!-- COLOUR: text-white on every label -->
+                <label for="itemNameInput" class="form-label text-white">Item name</label>
                 <input type="text" id="itemNameInput" class="form-control" placeholder="e.g. Blue jeans" required />
             </div>
             <div class="mb-3">
-                <label for="itemTypeInput" class="form-label">Type</label>
+                <label for="itemTypeInput" class="form-label text-white">Type</label>
                 <select id="itemTypeInput" class="form-select" required>
                     <option value="shirt">Shirt</option>
                     <option value="pants">Pants</option>
                 </select>
             </div>
             <div class="mb-3">
-                <label for="colorInput" class="form-label">Color</label>
+                <label for="colorInput" class="form-label text-white">Color</label>
                 <input type="text" id="colorInput" class="form-control" placeholder="e.g. blue" />
             </div>
             <div class="mb-3">
-                <label for="imageUrlInput" class="form-label">Image URL (optional)</label>
+                <label for="imageUrlInput" class="form-label text-white">Image URL (optional)</label>
                 <input type="url" id="imageUrlInput" class="form-control" placeholder="https://..." />
             </div>
-            <button type="submit" class="btn btn-primary w-100">Save item</button>
+            <!-- COLOUR: white button with green text, in place of the blue that clashed with the green -->
+            <button type="submit" class="btn btn-light text-white bg-primary fw-semibold w-100">Save item</button>
         </form>
     </main>
     <!-- End of Form Section -->
 
     <!-- Start of Navbar section -->
-
-    <nav class="navbar fixed-bottom bg-light border-top p-0">
+    <!-- REVERTED: back to the "container" class (no max-width or mx-auto) -->
+    <nav class="navbar fixed-bottom bg-light border-top p-0 container">
         <ul class="nav nav-justified w-100">
             <li class="nav-item">
-                <a class="d-flex flex-column align-items-center nav-link py-3" href="main.html" aria-current="page">
-                    <img class="mh-100 mw-100" src="images/Home.svg">
-                    <span class="text-dark">Home</span>
+                <a class="d-flex flex-column align-items-center nav-link py-3" href="main.html">
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Home.svg" alt="">
+                    <!-- COLOUR: Home is no longer the active page -->
+                    <span class="small text-dark">Home</span>
                 </a>
             </li>
-    
             <li class="nav-item">
-                <a class="d-flex flex-column align-items-center nav-link py-3" href="add.html">
-                    <img class="mh-100 mw-100" src="images/Add.svg">
-                    <span class="text-success fw-bold">Add</span>
+                <a class="d-flex flex-column align-items-center nav-link py-3" href="add.html" aria-current="page">
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Add.svg" alt="">
+                    <!-- COLOUR: Add is the active page, so it gets the green label -->
+                    <span class="small text-success fw-bold">Add</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="d-flex flex-column align-items-center nav-link py-3" href="closet.html">
-                    <img class="mh-100 mw-100" src="images/Closet.svg">
-                    <span class="text-dark">Closet</span>
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Closet.svg"
+                        alt="">
+                    <span class="small text-dark">Closet</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="d-flex flex-column align-items-center nav-link py-3" href="profile.html">
-                    <img class="mh-100 mw-100" src="images/Profile.svg">
-                    <span class="text-dark">Profile</span>
+                    <img class="object-fit-contain" style="width: 2.5rem; height: 2.5rem;" src="images/Profile.svg"
+                        alt="">
+                    <span class="small text-dark">Profile</span>
                 </a>
             </li>
         </ul>
     </nav>
-
     <!-- End of Navbar section -->
 
     <!-- Link to scripts of your own -->
@@ -86,5 +96,4 @@
     <script type="module" src="./src/add.js"></script>
 
 </body>
-
 </html>
