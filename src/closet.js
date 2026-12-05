@@ -67,7 +67,7 @@ async function displayItems(user) {
         return;
     }
 
-    snap.forEach((itemDoc) => {
+    snap.forEach((itemDoc) => { //populating closet by interating thru each item and making a card
         const item = itemDoc.data();
 
         const col = document.createElement("div");
@@ -108,10 +108,10 @@ async function displayItems(user) {
 
         // CHANGED: only shirt and pants cards can be selected
         const category = item.category;
-        if (category === "shirt" || category === "pants") {
+        if (category === "shirt" || category === "pants") { // checks the type if its a shirt or pant
             card.style.cursor = "pointer";
             const entry = { id: itemDoc.id, name: item.name, card, badge };
-            card.addEventListener("click", () => toggleSelect(category, entry));
+            card.addEventListener("click", () => toggleSelect(category, entry)); // on click carry out toggleSelect (highlights the card)
         }
     });
 }
@@ -124,7 +124,7 @@ async function createOutfit() {
     btn.disabled = true;                   // stop double-clicks while saving
 
     try {
-        await addDoc(collection(db, "users", currentUser.uid, "outfits"), {
+        await addDoc(collection(db, "users", currentUser.uid, "outfits"), { //sets the field
             name: `${selected.shirt.name} + ${selected.pants.name}`,
             itemIds: [selected.shirt.id, selected.pants.id],
             createdAt: serverTimestamp()

@@ -1,19 +1,22 @@
-    # Elmo Hikes
+    # Fashioning
 
 ## Overview
 
-Elmo Hikes is a client-side JavaScript web application that helps users discover and explore hiking trails. The app displays a curated list of hike trails, each with details such as name, location, difficulty, and an image. Users can browse the list and mark their favorite trails for easy access later.
+Fashioning is a LavaScript web application that helps college students plan their outfits ahead of time. Users sign up, add their clothing items (shirts and pants) with a name, colour and image, and browse them as a closet of photo cards. They can then combine one shirt and one pair of pants into an outfit and mark their favourite outfits for easy access later.
 
-Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for storing user favorites.
+Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for authentication and for storing each user's items, outfits and favourites.
 
 ---
 
 ## Features
 
-- Browse a list of curated hiking trails with images and details
-- Mark and unmark trails as favorites
-- View a personalized list of favorite hikes
-- Responsive design for desktop and mobile
+- Sign up, log in and log out with a private account
+- Add clothing items with a name, type (shirt or pants), colour and image URL
+- Browse your closet as a grid of photo cards
+- Create an outfit by selecting one shirt and one pair of pants
+- View your saved outfits as shirt-and-pants pairs on the home page
+- Mark and unmark outfits as favourites
+- Responsive, mobile-first design for phones and desktop
 
 ---
 
@@ -37,16 +40,16 @@ To run the application locally:
 
 Once the application is running:
 
-1.  Browse the list of hiking trails displayed on the main page.
-2.  Click the heart icon (or similar) to mark a trail as a favorite.
-3.  View your favorite hikes in the favorites section.
+1. Adding a clothing item.
+2. Creating outfits by pairing a shirt and pant.
+3. Inspect or like the outfit.
 
 ---
 
 ## Project Structure
 
 ```
-elmo-hikes/
+1800_202630_DTC05/
 ├── src/
 │   ├── main.js
 ├── styles/
@@ -62,32 +65,33 @@ elmo-hikes/
 
 ## Contributors
 - **Tuan Khai Nguyen** - BCIT CST international student from Ho Chi Minh City, Vietnam. I like HTML, CSS, and Python the most!
-
-- **Thao** - BCIT CST Student with a passion for outdoor adventures and food and game.
 - **Vinh** - I like to go to the beach.
 
 ---
 
 ## Acknowledgments
 
-- Trail data and images are for demonstration purposes only.
-- Code snippets were adapted from resources such as [Stack Overflow](https://stackoverflow.com/) and [MDN Web Docs](https://developer.mozilla.org/).
-- Icons sourced from [FontAwesome](https://fontawesome.com/) and images from [Unsplash](https://unsplash.com/).
-
 ---
 
 ## Limitations and Future Work
 
 ### Limitations
+- Users paste an image URL, because photo uploads aren't built yet.
+- Outfits only support shirts and pants.
+- Items and outfits can't be edited or deleted in the app.
+- There's no search or category filter in the closet.
+- Outfits can't be planned for a specific day.
+- Item IDs come from the item's name, so a second item with the same name replaces the first.
 
-- Limited trail details (e.g., no live trail conditions).
-- Accessibility features can be further improved.
 
 ### Future Work
-
-- Implement map view and trailhead directions.
-- Add filtering and sorting options (e.g., by difficulty, distance).
-- Create a dark mode for better usability in low-light conditions.
+- Photo upload with Firebase Storage or the phone camera.
+- Edit and delete for items and outfits.
+- More clothing types (shoes, jackets, accessories).
+- Search and filters by type, colour and favourites.
+- Calendar planning, so users can assign an outfit to each day.
+- Weather-based outfit suggestions.
+- Loading indicators and clearer error messages.
 
 ---
 
