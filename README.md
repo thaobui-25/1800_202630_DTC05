@@ -52,12 +52,27 @@ Once the application is running:
 1800_202630_DTC05/
 ├── src/
 │   ├── main.js
+├── components/
+│   └── site-footer.js
+|   └── site-navbar.js
 ├── styles/
 │   └── style.css
 ├── public/
 ├── images/
 ├── index.html
+├── login.html
+├── signup.html
+├── main.html
+├── add.html
+├── closet.html
+├── eachClothing.html
+├── package-lock.json
 ├── package.json
+├── vite.config.js
+├── .firebaserc
+├── firebase.json
+├── .gitignore
+├── .env_template
 ├── README.md
 ```
 
