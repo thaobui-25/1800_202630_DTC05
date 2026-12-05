@@ -72,7 +72,6 @@ Once the application is running:
 ├── .firebaserc
 ├── firebase.json
 ├── .gitignore
-├── .env_template
 ├── README.md
 ```
 
